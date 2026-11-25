@@ -35,7 +35,7 @@ const Footer = () => {
               <li><a href="#home" className="text-primary-foreground/80 hover:text-white">Home</a></li>
               <li><a href="#about" className="text-primary-foreground/80 hover:text-white">About</a></li>
               <li><a href="#menu" className="text-primary-foreground/80 hover:text-white">Menu</a></li>
-              <li><a href="#contact" className="text-primary-foreground/80 hover:text-white">Contact</a></li>
+              <li><Link to="/contact" className="text-primary-foreground/80 hover:text-white">Contact</Link></li>
               <li>
                 <a
                   href="https://www.puttery.com/locations/new-york-city/"

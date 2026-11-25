@@ -94,7 +94,7 @@ const Events = () => {
         </div>
         <div className="mt-16 text-center">
           <p className="text-muted-foreground text-base">
-            More events launching soon. <a href="#contact" className="underline text-primary">Contact us</a> for private bookings.
+            More events launching soon. <a href="/contact" className="underline text-primary">Contact us</a> for private bookings.
           </p>
         </div>
       </section>
