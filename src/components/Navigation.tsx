@@ -11,7 +11,6 @@ const Navigation = () => {
     { name: "Home", href: "/" },
     { name: "Menu", href: "/menu" },
     { name: "Brunch", href: "/brunch" },
-    { name: "Events", href: "/events" },
     { name: "Weddings", href: "/weddings" },
     { name: "Blog", href: "/blog" },
     { name: "FAQ", href: "/faq" },
@@ -42,7 +41,7 @@ const Navigation = () => {
                 key={item.name}
                 to={item.href}
                 className={`text-lg text-foreground/90 hover:text-primary font-didot font-medium transition-colors px-3 py-1 ${
-                  item.name === "Events" || item.name === "Blog"
+                  item.name === "Blog"
                     ? "story-link"
                     : ""
                 }`}

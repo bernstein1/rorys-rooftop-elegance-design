@@ -223,11 +223,7 @@ const Weddings = () => {
           </h2>
           <p className="text-lg text-foreground mb-8">
             Tell us about your date and guest count — our events team will walk you through spaces,
-            packages, and availability. You can also browse our{" "}
-            <a href="/events" className="text-primary underline hover:opacity-80">
-              private events
-            </a>{" "}
-            offerings.
+            packages, and availability.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button size="lg" asChild>
