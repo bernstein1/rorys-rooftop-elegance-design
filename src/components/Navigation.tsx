@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
+import { CHICAGO_LIVE } from "@/lib/chicago/config";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,6 +15,7 @@ const Navigation = () => {
     { name: "Weddings", href: "/weddings" },
     { name: "Blog", href: "/blog" },
     { name: "FAQ", href: "/faq" },
+    ...(CHICAGO_LIVE ? [{ name: "Chicago", href: "/chicago" }] : []),
   ];
 
   return (

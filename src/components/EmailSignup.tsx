@@ -5,8 +5,9 @@ import { Input } from "@/components/ui/input";
 import { toast } from "@/hooks/use-toast";
 import { Mail } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { chicagoLaunchRow, trackChicago } from "@/lib/chicago/submissions";
 
-const EmailSignup = () => {
+const EmailSignup = ({ location }: { location?: "Chicago" } = {}) => {
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -24,16 +25,17 @@ const EmailSignup = () => {
     try {
       const { error } = await supabase
         .from("Email Collection")
-        .insert([{ Email: email }]);
+        .insert([location === "Chicago" ? chicagoLaunchRow(email) : { Email: email }]);
 
       if (error) {
         throw error;
       }
 
       setEmail("");
+      if (location === "Chicago") trackChicago("chicago_launch_list_submit");
       toast({
-        title: "Thank you for subscribing!",
-        description: "You'll be the first to hear about new events and exclusive deals.",
+        title: location === "Chicago" ? "You’re on the Chicago launch list." : "Thank you for subscribing!",
+        description: location === "Chicago" ? "Watch your inbox for Chicago opening updates." : "You'll be the first to hear about new events and exclusive deals.",
       });
     } catch (error) {
       console.error("Error inserting email:", error);
@@ -46,6 +48,20 @@ const EmailSignup = () => {
       setSubmitting(false);
     }
   };
+
+  if (location === "Chicago") return <section className="chi-launch" id="chicago-launch">
+    <div className="chi-wrap">
+      <p className="chi-kicker">Be here from the beginning</p>
+      <h2>Chicago, you’re on the list.</h2>
+      <p>Opening news. First looks. A new season above Randolph Street.</p>
+      <form onSubmit={handleSubmit} aria-label="Chicago launch list">
+        <label htmlFor="chicago-signup-email" className="sr-only">Chicago launch email</label>
+        <input id="chicago-signup-email" type="email" autoComplete="email" placeholder="Your email address" value={email} onChange={e => setEmail(e.target.value)} disabled={submitting} required />
+        <button type="submit" className="chi-button" disabled={submitting}>{submitting ? "Joining…" : "Join the launch list"}</button>
+      </form>
+      <p className="chi-privacy">Chicago opening updates. Unsubscribe at any time.</p>
+    </div>
+  </section>;
 
   return (
     <section

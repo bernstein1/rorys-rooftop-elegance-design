@@ -2,6 +2,7 @@
 import { Instagram, Phone, MapPin, Mail } from "lucide-react";
 import { CONTACT_INFO } from "@/lib/contactInfo";
 import { Link } from "react-router-dom";
+import { CHICAGO_LIVE } from "@/lib/chicago/config";
 
 const Footer = () => {
   return (
@@ -36,6 +37,7 @@ const Footer = () => {
               <li><a href="#about" className="text-primary-foreground/80 hover:text-white">About</a></li>
               <li><a href="#menu" className="text-primary-foreground/80 hover:text-white">Menu</a></li>
               <li><Link to="/contact" className="text-primary-foreground/80 hover:text-white">Contact</Link></li>
+              {CHICAGO_LIVE && <li><Link to="/chicago" className="text-primary-foreground/80 hover:text-white">Chicago</Link></li>}
               <li>
                 <a
                   href="https://www.puttery.com/locations/new-york-city/"
