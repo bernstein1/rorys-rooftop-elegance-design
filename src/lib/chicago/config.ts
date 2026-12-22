@@ -2,16 +2,16 @@ export const CHICAGO_LIVE = false;
 export const CHICAGO_URL = "https://rorysrooftop.com/chicago";
 export const CHICAGO_LOGO = "/lovable-uploads/6ec2b153-5a0d-4d69-aa6d-d931b2fb9079.png";
 // Swap the hero photo by replacing this pointer file (same name) and updating width/height below.
-import heroPhoto from "@/assets/chicago/hero.jpeg.asset.json";
+import heroPhoto from "@/assets/chicago/hero-enhanced.webp.asset.json";
 import cocktailToast from "@/assets/chicago/cocktail-toast.png.asset.json";
 import burgerFries from "@/assets/chicago/burger-fries.png.asset.json";
-import rooftopSeating from "@/assets/chicago/rooftop-seating.jpg.asset.json";
+import rooftopSeating from "@/assets/chicago/rooftop-summer.webp.asset.json";
 const HERO_ALT = "Open-air rooftop at Rory's Rooftop Chicago with teal high-top seating, colorful lounge chairs and Fulton Market brick buildings beyond";
 export type ChicagoImage = { src?: string; alt: string; width: number; height: number; objectPosition?: string };
 // Hero, sunset and eventsCorporate show Chicago; other slots reuse owner-approved photos without identifying them as Chicago.
 export const CHICAGO_IMAGES = {
-  hero: { src: heroPhoto.url, alt: HERO_ALT, width: 701, height: 436 },
-  heroMobile: { src: heroPhoto.url, alt: HERO_ALT, width: 701, height: 436 },
+  hero: { src: heroPhoto.url, alt: HERO_ALT, width: 2048, height: 1274 },
+  heroMobile: { src: heroPhoto.url, alt: HERO_ALT, width: 2048, height: 1274 },
   rooftopWide: { src: "/lovable-uploads/comp-1.jpg", alt: "Guests gathering around rooftop tables beneath string lights", width: 960, height: 1080, objectPosition: "50% 30%" },
   sunset: { src: rooftopSeating.url, alt: "Chicago rooftop with teal chairs, high-top tables, cushioned lounge seating and overhead string lights", width: 1080, height: 810, objectPosition: "55% 55%" },
   cocktail: { src: "/lovable-uploads/6a6bcbe3-b86b-441d-a54c-3c7bd47ea431.png", alt: "Two hands toasting orange and pink cocktails in front of a bar lined with bottles", width: 1280, height: 1920, objectPosition: "50% 65%" },
