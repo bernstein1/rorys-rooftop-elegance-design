@@ -35,3 +35,6 @@
 /* Reuse the shared footer without presenting New York-only details as Chicago facts. */
 :is(.chicago-page,.chicago-menu-page) :is(nav a[href*="resy.com"],footer .grid > :first-child > p,footer .grid > :first-child > .flex,footer .grid > :last-child,footer li:has(a[href*="puttery.com"]),footer li:has(a[href="#about"]),footer li:has(a[href="#menu"])) { display: none; }
 @media (prefers-reduced-motion: reduce) { .chicago-page * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Teal placeholder panels on /chicago only: the whole logo shows solid white. Orange and pink panels keep the original logo. */
+.chicago-page .chi-media:not(.chi-media-sunset,.chi-media-eventsSocial,.chi-media-gallery2,.chi-media-gallery4,.chi-media-cocktail,.chi-media-wedding,.chi-media-gallery3) .chi-art img { filter: brightness(0) invert(1); opacity: 1; z-index: 1; }
