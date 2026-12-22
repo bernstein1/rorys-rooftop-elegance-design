@@ -18,6 +18,8 @@ import Terms from "./pages/Terms";
 import CookiePolicy from "./pages/CookiePolicy";
 import CookieBanner from "./components/CookieBanner";
 import Chicago from "./pages/Chicago";
+import ChicagoMenu from "./pages/ChicagoMenu";
+import ChicagoBrunch from "./pages/ChicagoBrunch";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +34,8 @@ const App = () => (
           <Route path="/menu" element={<Menu />} />
           <Route path="/brunch" element={<Brunch />} />
           <Route path="/chicago" element={<Chicago />} />
+          <Route path="/chicago/menu" element={<ChicagoMenu />} />
+          <Route path="/chicago/brunch" element={<ChicagoBrunch />} />
           <Route path="/events" element={<Navigate to="/contact" replace />} />
           <Route path="/weddings" element={<Weddings />} />
           <Route path="/blog" element={<Blog />} />

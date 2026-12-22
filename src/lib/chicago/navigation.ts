@@ -17,3 +17,15 @@ export function showLocations(chicagoLive: boolean, hostname: string): boolean {
 export function currentCity(pathname: string): "New York" | "Chicago" {
   return pathname === "/chicago" || pathname.startsWith("/chicago/") ? "Chicago" : "New York";
 }
+/** Top menu shown on the Chicago pages in place of the New York links. */
+export const CHICAGO_NAV_ITEMS = [
+  { name: "Menu", href: "/chicago/menu" },
+  { name: "Brunch", href: "/chicago/brunch" },
+  { name: "The Rooftop", href: "/chicago#the-rooftop" },
+  { name: "Private Events", href: "/chicago#private-events" },
+  { name: "Weddings", href: "/chicago#weddings" },
+  { name: "Getting Here", href: "/chicago#getting-here" },
+  { name: "FAQ", href: "/chicago#faq" },
+];
+export const CHICAGO_INQUIRY_HREF = "/chicago#chicago-inquiry";
+export const CHICAGO_LAUNCH_HREF = "/chicago#chicago-launch";

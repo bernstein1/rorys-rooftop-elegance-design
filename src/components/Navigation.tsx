@@ -3,21 +3,27 @@ import { Button } from "@/components/ui/button";
 import { Check, ChevronDown, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { CHICAGO_LIVE } from "@/lib/chicago/config";
-import { currentCity, showLocations } from "@/lib/chicago/navigation";
+import { CHICAGO_INQUIRY_HREF, CHICAGO_NAV_ITEMS, currentCity, showLocations } from "@/lib/chicago/navigation";
+import { trackChicago } from "@/lib/chicago/submissions";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { pathname } = useLocation();
-  const locationsVisible = showLocations(CHICAGO_LIVE, window.location.hostname);
   const city = currentCity(pathname);
+  // Chicago pages carry their own top menu; every other page keeps the New York one.
+  const chicago = city === "Chicago";
+  const locationsVisible = chicago || showLocations(CHICAGO_LIVE, window.location.hostname);
+  // Chicago's longer menu switches to the mobile menu sooner instead of shrinking text.
+  const desktopOnly = chicago ? "hidden min-[1440px]:flex items-center gap-1" : locationsVisible ? "hidden xl:flex items-center gap-3" : "hidden md:flex items-center space-x-8";
+  const mobileOnly = chicago ? "min-[1440px]:hidden" : locationsVisible ? "xl:hidden" : "md:hidden";
   const locations = [
     { city: "New York", label: "New York", href: "/" },
     { city: "Chicago", label: "Chicago, opening spring 2027", href: "/chicago" },
   ];
 
   // Update menu and home links
-  const navItems = [
+  const navItems = chicago ? CHICAGO_NAV_ITEMS : [
     { name: "Home", href: "/" },
     { name: "Menu", href: "/menu" },
     { name: "Brunch", href: "/brunch" },
@@ -34,7 +40,7 @@ const Navigation = () => {
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <Link to="/">
+            <Link to={chicago ? "/chicago" : "/"}>
               <img
                 src="/lovable-uploads/6ec2b153-5a0d-4d69-aa6d-d931b2fb9079.png"
                 alt="Rory's Rooftop Bar Logo"
@@ -45,7 +51,7 @@ const Navigation = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className={locationsVisible ? "hidden xl:flex items-center gap-3" : "hidden md:flex items-center space-x-8"}>
+          <div className={desktopOnly}>
             {locationsVisible && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -69,7 +75,7 @@ const Navigation = () => {
               <Link
                 key={item.name}
                 to={item.href}
-                className={`text-lg text-foreground/90 hover:text-primary font-didot font-medium transition-colors px-3 py-1 ${
+                className={`text-lg text-foreground/90 hover:text-primary font-didot font-medium transition-colors py-1 ${chicago ? "px-2 whitespace-nowrap" : "px-3"} ${
                   item.name === "Blog"
                     ? "story-link"
                     : ""
@@ -78,6 +84,11 @@ const Navigation = () => {
                 {item.name}
               </Link>
             ))}
+{chicago ? (
+              <Button asChild className="ml-4 bg-primary text-primary-foreground shadow-md px-8 py-3" size="lg">
+                <Link to={CHICAGO_INQUIRY_HREF} onClick={() => trackChicago("chicago_cta_click", { target: "event", source: "header" })}>Plan an Event</Link>
+              </Button>
+            ) : (
             <Button
               asChild
               className="ml-8 bg-primary text-primary-foreground shadow-md px-8 py-3"
@@ -93,10 +104,11 @@ const Navigation = () => {
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             </Button>
+            )}
           </div>
 
           {/* Mobile menu button */}
-          <div className={locationsVisible ? "xl:hidden" : "md:hidden"}>
+          <div className={mobileOnly}>
             <Button
               variant="ghost"
               size="icon"
@@ -117,7 +129,7 @@ const Navigation = () => {
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <div className={locationsVisible ? "xl:hidden" : "md:hidden"}>
+        <div className={mobileOnly}>
           <div className="px-3 pt-2 pb-4 space-y-1 sm:px-3 bg-background border-b border-border max-h-[calc(100dvh-5rem)] overflow-y-auto">
             {locationsVisible && (
               <div role="group" aria-label="Locations" className="border-b border-border pb-2 mb-2 font-didot">
@@ -140,6 +152,11 @@ const Navigation = () => {
                 {item.name}
               </Link>
             ))}
+{chicago ? (
+              <Button asChild className="mt-4 w-full bg-primary text-primary-foreground px-8 py-3" size="lg">
+                <Link to={CHICAGO_INQUIRY_HREF} onClick={() => { setIsOpen(false); trackChicago("chicago_cta_click", { target: "event", source: "header" }); }}>Plan an Event</Link>
+              </Button>
+            ) : (
             <Button asChild className="mt-4 w-full bg-primary text-primary-foreground px-8 py-3" size="lg">
               <a
                 href="http://resy.com/link?venue_id=91610"
@@ -151,6 +168,7 @@ const Navigation = () => {
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             </Button>
+            )}
           </div>
         </div>
       )}

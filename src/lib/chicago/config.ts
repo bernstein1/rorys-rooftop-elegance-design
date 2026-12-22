@@ -21,6 +21,10 @@ export const CHICAGO_IMAGES = {
   gallery4: { alt: "Rory's Rooftop Chicago above Fulton Market", width: 800, height: 1000 },
   map: { alt: "Entrance to Rory's Rooftop Chicago at 932 W Randolph St", width: 1200, height: 900 },
 } satisfies Record<string, ChicagoImage>;
+// Close-up photos of dishes and drinks that are also on the Chicago menu. Never a photo of the New York venue.
+export const CHICAGO_DISH_PHOTOS = {
+  avocadoToast: { src: "/lovable-uploads/97800ff3-e4bd-426e-974e-7ae6c3b68c9e.png", alt: "Avocado toast with poached egg alongside other brunch plates", width: 1280, height: 1920 },
+} satisfies Record<string, ChicagoImage>;
 export const CHICAGO_FAQS = [
   { question: "Where is Rory's Rooftop Chicago?", answer: "Rory's Rooftop Chicago is at 932 W Randolph St in Fulton Market, in Chicago's West Loop." },
   { question: "When does it open?", answer: "Rory's Rooftop Chicago opens in spring 2027. Join the launch list for opening updates." },
