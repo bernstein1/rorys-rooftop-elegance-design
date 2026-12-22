@@ -32,7 +32,7 @@ describe("Chicago menu pages", () => {
   });
   it("lists the Chicago top menu in the requested order", () => {
     expect(CHICAGO_NAV_ITEMS.map(i => [i.name, i.href])).toEqual([
-      ["Menu", "/chicago/menu"], ["Brunch", "/chicago/brunch"], ["The Rooftop", "/chicago#the-rooftop"], ["Private Events", "/chicago#private-events"],
+      ["Menu", "/chicago/menu"], ["Brunch", "/chicago/brunch"], ["Private Events", "/chicago#private-events"],
       ["Weddings", "/chicago#weddings"], ["Getting Here", "/chicago#getting-here"], ["FAQ", "/chicago#faq"],
     ]);
   });

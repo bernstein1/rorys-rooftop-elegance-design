@@ -21,7 +21,6 @@ export function currentCity(pathname: string): "New York" | "Chicago" {
 export const CHICAGO_NAV_ITEMS = [
   { name: "Menu", href: "/chicago/menu" },
   { name: "Brunch", href: "/chicago/brunch" },
-  { name: "The Rooftop", href: "/chicago#the-rooftop" },
   { name: "Private Events", href: "/chicago#private-events" },
   { name: "Weddings", href: "/chicago#weddings" },
   { name: "Getting Here", href: "/chicago#getting-here" },
