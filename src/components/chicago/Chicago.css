@@ -13,9 +13,6 @@
 .chi-media-bare .chi-art-label { display: none; }
 .chi-media-sunset .chi-art,.chi-media-eventsSocial .chi-art,.chi-media-gallery2 .chi-art,.chi-media-gallery4 .chi-art { background: var(--chi-yellow); }
 .chi-media-cocktail .chi-art,.chi-media-wedding .chi-art,.chi-media-gallery3 .chi-art { background: hsl(var(--accent)); }
-/* Yellow menu-preview placeholders stay flat and keep their teal logo and dark caption. Photos and pink panels retain their overlay. */
-.chicago-page .group:has(.chi-media-gallery2,.chi-media-gallery4) > .bg-gradient-to-t { display: none; }
-.chicago-page .group:has(.chi-media-gallery2,.chi-media-gallery4) > .absolute.bottom-0 h3 { color: hsl(var(--chi-ink)); text-shadow: none; }
 
 /* Opening photo: on phones the crop moves right so the lounge chairs show. */
 @media (max-width: 767px) { .chi-hero-photo { object-position: 88% center; } }

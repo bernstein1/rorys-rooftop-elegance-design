@@ -3,21 +3,23 @@ export const CHICAGO_URL = "https://rorysrooftop.com/chicago";
 export const CHICAGO_LOGO = "/lovable-uploads/6ec2b153-5a0d-4d69-aa6d-d931b2fb9079.png";
 // Swap the hero photo by replacing this pointer file (same name) and updating width/height below.
 import heroPhoto from "@/assets/chicago/hero.jpeg.asset.json";
+import cocktailToast from "@/assets/chicago/cocktail-toast.png.asset.json";
+import burgerFries from "@/assets/chicago/burger-fries.png.asset.json";
 const HERO_ALT = "Open-air rooftop at Rory's Rooftop Chicago with teal high-top seating, colorful lounge chairs and Fulton Market brick buildings beyond";
-export type ChicagoImage = { src?: string; alt: string; width: number; height: number };
-// Replace src with real Chicago photography only. Keep dimensions accurate to each original.
+export type ChicagoImage = { src?: string; alt: string; width: number; height: number; objectPosition?: string };
+// The hero is Chicago; the other populated slots reuse owner-approved photos without identifying them as Chicago.
 export const CHICAGO_IMAGES = {
   hero: { src: heroPhoto.url, alt: HERO_ALT, width: 701, height: 436 },
   heroMobile: { src: heroPhoto.url, alt: HERO_ALT, width: 701, height: 436 },
-  rooftopWide: { alt: "Open-air rooftop at Rory's Rooftop Chicago", width: 1600, height: 1000 },
-  sunset: { alt: "Sunset from Rory's Rooftop Chicago", width: 900, height: 1100 },
-  cocktail: { alt: "Drinks at Rory's Rooftop Chicago", width: 900, height: 1100 },
-  eventsCorporate: { alt: "Corporate gathering at Rory's Rooftop Chicago", width: 1200, height: 900 },
+  rooftopWide: { src: "/lovable-uploads/comp-1.jpg", alt: "Guests gathering around rooftop tables beneath string lights", width: 960, height: 1080, objectPosition: "50% 30%" },
+  sunset: { src: "/lovable-uploads/99403d6d-9c27-480f-8bdd-fe1acbeaa5d9.png", alt: "Covered rooftop bar with yellow stools, patterned lounge seating and string lights", width: 1920, height: 1280, objectPosition: "55% 50%" },
+  cocktail: { src: "/lovable-uploads/6a6bcbe3-b86b-441d-a54c-3c7bd47ea431.png", alt: "Two hands toasting orange and pink cocktails in front of a bar lined with bottles", width: 1280, height: 1920, objectPosition: "50% 65%" },
+  eventsCorporate: { src: "/lovable-uploads/99403d6d-9c27-480f-8bdd-fe1acbeaa5d9.png", alt: "Covered rooftop bar with yellow stools, patterned lounge seating and string lights", width: 1920, height: 1280, objectPosition: "55% 50%" },
   eventsSocial: { alt: "Social celebration at Rory's Rooftop Chicago", width: 1200, height: 900 },
-  wedding: { alt: "Wedding celebration at Rory's Rooftop Chicago", width: 1400, height: 1000 },
-  gallery1: { alt: "Rory's Rooftop Chicago rooftop details", width: 800, height: 1000 },
-  gallery2: { alt: "Open-air gathering at Rory's Rooftop Chicago", width: 800, height: 1000 },
-  gallery3: { alt: "Evening at Rory's Rooftop Chicago", width: 800, height: 1000 },
+  wedding: { src: "/lovable-uploads/wedding-ceremony.jpg", alt: "Rooftop wedding ceremony setup with rows of wooden chairs, a petal-lined aisle and a floral arch", width: 1920, height: 1440, objectPosition: "50% 45%" },
+  gallery1: { src: "/lovable-uploads/97800ff3-e4bd-426e-974e-7ae6c3b68c9e.png", alt: "Avocado toast with poached egg alongside other brunch plates", width: 1280, height: 1920 },
+  gallery2: { src: cocktailToast.url, alt: "Two hands toasting orange and pink cocktails at a bar lined with bottles", width: 760, height: 636, objectPosition: "50% 60%" },
+  gallery3: { src: burgerFries.url, alt: "Cheeseburger with lettuce, tomato and sauce served with golden fries", width: 1440, height: 1084, objectPosition: "50% 50%" },
   gallery4: { alt: "Rory's Rooftop Chicago above Fulton Market", width: 800, height: 1000 },
   map: { alt: "Entrance to Rory's Rooftop Chicago at 932 W Randolph St", width: 1200, height: 900 },
 } satisfies Record<string, ChicagoImage>;
