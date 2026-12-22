@@ -15,8 +15,8 @@ export default function ChicagoHead() {
     <SEO title="Rory's Rooftop Chicago | Fulton Market Rooftop Bar & Events" description="A rooftop bar and private event venue at 932 W Randolph St in Chicago's Fulton Market, opening spring 2027. Plan an event or join the launch list." path="/chicago" noindex={!CHICAGO_LIVE} image={hero.src || CHICAGO_LOGO} jsonLd={chicagoStructuredData()} />
     <Helmet>
       <meta name="twitter:card" content="summary_large_image" />
-      <link rel="preload" as="image" href={hero.src || CHICAGO_LOGO} media={hero.src && mobile.src ? "(min-width: 768px)" : undefined} />
-      {hero.src && mobile.src && <link rel="preload" as="image" href={mobile.src} media="(max-width: 767px)" />}
+      <link rel="preload" as="image" href={hero.src || CHICAGO_LOGO} media={hero.src && mobile.src && mobile.src !== hero.src ? "(min-width: 768px)" : undefined} />
+      {hero.src && mobile.src && mobile.src !== hero.src && <link rel="preload" as="image" href={mobile.src} media="(max-width: 767px)" />}
     </Helmet>
   </>;
 }

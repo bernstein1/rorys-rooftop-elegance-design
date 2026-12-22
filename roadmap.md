@@ -1,5 +1,4 @@
 # Current tasks
-- Build and verify separate Chicago editorial page and launch switch.
-- Reuse Tripleseat with Chicago tags; verify submission adapter without sending unsolicited test leads.
-- Reuse email signup with Chicago tag; real delivery blocked by unreachable existing Supabase hostname.
-- Verify metadata, mobile layout, tracking and New York isolation; do not publish.
+- Chicago launch list: signups cannot be saved until the existing email list database is reachable again (its address no longer resolves).
+- Chicago inquiry: a real test submission into Tripleseat waits for the owner's go-ahead.
+- Chicago photos: remaining slots (and a higher resolution hero) wait on real Chicago photos.

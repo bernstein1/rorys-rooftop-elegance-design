@@ -1,11 +1,14 @@
 export const CHICAGO_LIVE = false;
 export const CHICAGO_URL = "https://rorysrooftop.com/chicago";
 export const CHICAGO_LOGO = "/lovable-uploads/6ec2b153-5a0d-4d69-aa6d-d931b2fb9079.png";
+// Swap the hero photo by replacing this pointer file (same name) and updating width/height below.
+import heroPhoto from "@/assets/chicago/hero.jpeg.asset.json";
+const HERO_ALT = "Open-air rooftop at Rory's Rooftop Chicago with teal high-top seating, colorful lounge chairs and Fulton Market brick buildings beyond";
 export type ChicagoImage = { src?: string; alt: string; width: number; height: number };
 // Replace src with real Chicago photography only. Keep dimensions accurate to each original.
 export const CHICAGO_IMAGES = {
-  hero: { alt: "Rory's Rooftop Chicago above Randolph Street", width: 1920, height: 1200 },
-  heroMobile: { alt: "Rory's Rooftop Chicago above Randolph Street", width: 900, height: 1200 },
+  hero: { src: heroPhoto.url, alt: HERO_ALT, width: 701, height: 436 },
+  heroMobile: { src: heroPhoto.url, alt: HERO_ALT, width: 701, height: 436 },
   rooftopWide: { alt: "Open-air rooftop at Rory's Rooftop Chicago", width: 1600, height: 1000 },
   sunset: { alt: "Sunset from Rory's Rooftop Chicago", width: 900, height: 1100 },
   cocktail: { alt: "Drinks at Rory's Rooftop Chicago", width: 900, height: 1100 },

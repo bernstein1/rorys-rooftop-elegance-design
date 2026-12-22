@@ -3,7 +3,8 @@ import useTripleSeatEmbed from "@/hooks/useTripleSeatEmbed";
 import { chicagoTag, trackChicago } from "@/lib/chicago/submissions";
 
 type JQueryField = { val: (value?: string) => string | JQueryField };
-type TSApi = { custom_pre_submit_hook?: (form: { find: (selector: string) => JQueryField }) => void; custom_success_callback?: (message: string, id: unknown) => void };
+type FakeForm = { find: (selector: string) => JQueryField; append: (html: string) => unknown };
+type TSApi = { custom_pre_submit_hook?: (form: FakeForm) => void; custom_success_callback?: (message: string, id: unknown) => void };
 export default function ChicagoInquiry() {
   const { status, error } = useTripleSeatEmbed({ containerId: "chicago-tripleseat", leadFormId: 44808, publicKey: "ea1b9e9398812b6177ebfb0f6c6077f9dd47cd76", inline: true, loadTimeoutMs: 15000 });
   const [received, setReceived] = useState(false);
@@ -28,7 +29,9 @@ export default function ChicagoInquiry() {
     const previousSuccess = ts.custom_success_callback;
     ts.custom_pre_submit_hook = fakeForm => {
       const notes = fakeForm.find("[name='lead[additional_information]']"); notes.val(chicagoTag(String(notes.val() ?? "")));
-      const type = fakeForm.find("[name='lead[event_description]']"); type.val(chicagoTag(String(type.val() ?? "")));
+      // The shared form requires a company; Chicago does not ask for one, so the tag fills it.
+      fakeForm.append('<input type="hidden" name="lead[company]" value="Location: Chicago" />');
+      const type = fakeForm.find("[name='lead[event_description]']"); type.val(`Location: Chicago | ${String(type.val() ?? "").trim()}`);
     };
     ts.custom_success_callback = (_message, id) => { if (id) { setReceived(true); trackChicago("chicago_event_inquiry_submit"); } };
     return () => { ts.custom_pre_submit_hook = previousPre; ts.custom_success_callback = previousSuccess; };

@@ -4,7 +4,7 @@ export default function ChicagoMedia({ slot, label, hero = false }: { slot: keyo
   const mobile: ChicagoImage = CHICAGO_IMAGES.heroMobile;
   return <div className={`chi-media chi-media-${slot}`}>
     {image.src ? <picture>
-      {hero && mobile.src && <source media="(max-width: 767px)" srcSet={mobile.src} width={mobile.width} height={mobile.height} />}
+      {hero && mobile.src && mobile.src !== image.src && <source media="(max-width: 767px)" srcSet={mobile.src} width={mobile.width} height={mobile.height} />}
       <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading={hero ? "eager" : "lazy"} {...(hero ? { fetchpriority: "high" } : {})} />
     </picture> : <div className="chi-art" aria-label={`${label} — Rory's brand artwork, Chicago photography coming soon`} role="img">
       <span className="chi-art-ring" aria-hidden="true" />
