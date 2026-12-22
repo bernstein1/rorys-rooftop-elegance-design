@@ -5,7 +5,7 @@ export const CHICAGO_LOGO = "/lovable-uploads/6ec2b153-5a0d-4d69-aa6d-d931b2fb90
 import heroPhoto from "@/assets/chicago/hero-enhanced.webp.asset.json";
 import cocktailToast from "@/assets/chicago/cocktail-toast.png.asset.json";
 import burgerFries from "@/assets/chicago/burger-fries.png.asset.json";
-import rooftopSeating from "@/assets/chicago/rooftop-summer.webp.asset.json";
+import rooftopSeating from "@/assets/chicago/rooftop-summer-soft.webp.asset.json";
 const HERO_ALT = "Open-air rooftop at Rory's Rooftop Chicago with teal high-top seating, colorful lounge chairs and Fulton Market brick buildings beyond";
 export type ChicagoImage = { src?: string; alt: string; width: number; height: number; objectPosition?: string };
 // Hero, sunset and eventsCorporate show Chicago; other slots reuse owner-approved photos without identifying them as Chicago.
