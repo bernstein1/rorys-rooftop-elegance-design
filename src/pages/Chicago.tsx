@@ -41,7 +41,7 @@ function Hero() {
 
       <div className="relative z-10 text-center max-w-3xl mx-auto px-4 flex flex-col items-center">
         <img src={CHICAGO_LOGO} alt="Rory's Rooftop Bar Logo" width={320} height={320} decoding="async" className="h-32 md:h-40 w-auto mx-auto mb-1 drop-shadow-lg" style={{ maxHeight: "160px" }} />
-        <p aria-hidden="true" className="font-didot text-2xl md:text-3xl text-primary mb-6 drop-shadow-md">Chicago</p>
+        <p aria-hidden="true" className="font-didot text-2xl md:text-3xl text-[#469D93] mb-1 drop-shadow-md">Chicago</p>
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-3 animate-fade-in-up drop-shadow-md">
           Elevate Your Evenings
           <span className="sr-only"> at Rory's Rooftop Chicago</span>
