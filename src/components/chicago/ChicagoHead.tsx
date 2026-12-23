@@ -1,7 +1,7 @@
 import { useLayoutEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import SEO from "@/components/SEO";
-import { CHICAGO_IMAGES, CHICAGO_LIVE, CHICAGO_LOGO, chicagoStructuredData, type ChicagoImage } from "@/lib/chicago/config";
+import { CHICAGO_IMAGES, CHICAGO_LIVE, CHICAGO_LOGO, CHICAGO_SHARE_IMAGE, chicagoStructuredData, type ChicagoImage } from "@/lib/chicago/config";
 /** Keeps the starting page's New York metadata from mixing with a Chicago page's own. */
 export function useChicagoMeta() {
   useLayoutEffect(() => {
@@ -16,7 +16,7 @@ export default function ChicagoHead() {
   const mobile: ChicagoImage = CHICAGO_IMAGES.heroMobile;
   const split = Boolean(hero.src && mobile.src && mobile.src !== hero.src);
   return <>
-    <SEO title="Rory's Rooftop Chicago | Fulton Market Rooftop Bar & Events" description="A rooftop bar and private event venue at 932 W Randolph St in Chicago's Fulton Market, opening spring 2027. Plan an event or join the launch list." path="/chicago" noindex={!CHICAGO_LIVE} image={hero.src || CHICAGO_LOGO} jsonLd={chicagoStructuredData()} />
+    <SEO title="Rory's Rooftop Chicago | Fulton Market Rooftop Bar & Events" description="A rooftop bar and private event venue at 932 W Randolph St in Chicago's Fulton Market, opening spring 2027. Plan an event or join the launch list." path="/chicago" noindex={!CHICAGO_LIVE} image={CHICAGO_SHARE_IMAGE} jsonLd={chicagoStructuredData()} />
     <Helmet>
       <meta name="twitter:card" content="summary_large_image" />
       <link rel="preload" as="image" href={hero.src || CHICAGO_LOGO} media={split ? "(min-width: 768px)" : undefined} />
