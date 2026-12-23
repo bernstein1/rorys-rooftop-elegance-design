@@ -25,9 +25,9 @@
 .chi-inquiry :is(input:not([type=hidden]),textarea,select) { width: 100%; min-height: 48px; font: inherit; background: #fff; color: hsl(var(--foreground)); border: 1px solid hsl(var(--chi-ink) / .55); padding: 12px; border-radius: calc(var(--radius) - 2px); box-sizing: border-box; }
 .chi-inquiry :is(input,textarea,select):focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
 .chi-inquiry textarea { min-height: 130px; }
+.chi-inquiry input[type=checkbox] { width: auto; min-height: auto; margin-right: 8px; }
 .chi-inquiry input[type=submit] { cursor: pointer; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-color: hsl(var(--primary)); margin-top: 20px; font-weight: 500; }
 .chi-inquiry .errorExplanation { border: 2px solid hsl(var(--chi-ink)); padding: 16px; }
-.chi-inquiry em { display: none; }
 .chi-inquiry .ts_powered_by { margin-top: 20px; font-size: .8rem; }
 .chi-inquiry .ts_powered_by a { color: inherit; }
 .chi-form-status { min-height: 24px; }
