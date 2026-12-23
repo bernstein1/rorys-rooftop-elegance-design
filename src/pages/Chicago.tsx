@@ -43,7 +43,7 @@ function Hero() {
         <img src={CHICAGO_LOGO} alt="Rory's Rooftop Bar Logo" width={320} height={320} decoding="async" className="h-32 md:h-40 w-auto mx-auto mb-1 drop-shadow-lg" style={{ maxHeight: "160px" }} />
         <p aria-hidden="true" className="font-didot text-2xl md:text-3xl text-[#469D93] mb-1 drop-shadow-md">Chicago</p>
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-3 animate-fade-in-up drop-shadow-md">
-          Elevate Your Evenings
+          Elevate Your Experience
           <span className="sr-only"> at Rory's Rooftop Chicago</span>
         </h1>
         <p className="font-didot text-2xl md:text-3xl text-white mb-6 animate-fade-in-up drop-shadow-md">Opening 2027</p>
