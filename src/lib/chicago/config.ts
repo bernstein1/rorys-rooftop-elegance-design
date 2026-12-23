@@ -9,13 +9,14 @@ export const CHICAGO_SHARE_IMAGE = heroOriginal.url;
 import cocktailToast from "@/assets/chicago/cocktail-toast.png.asset.json";
 import burgerFries from "@/assets/chicago/burger-fries.png.asset.json";
 import rooftopSeating from "@/assets/chicago/rooftop-summer-soft.webp.asset.json";
+import exteriorPuttery from "@/assets/chicago/chicago-exterior-puttery.webp.asset.json";
 const HERO_ALT = "Open-air rooftop at Rory's Rooftop Chicago with teal high-top seating, colorful lounge chairs and Fulton Market brick buildings beyond";
 export type ChicagoImage = { src?: string; alt: string; width: number; height: number; objectPosition?: string };
-// Hero, sunset and eventsCorporate show Chicago; other slots reuse owner-approved photos without identifying them as Chicago.
+// Hero, sunset and eventsCorporate show Chicago; rooftopWide is the Chicago building exterior; other slots reuse owner-approved photos without identifying them as Chicago.
 export const CHICAGO_IMAGES = {
   hero: { src: heroPhoto.url, alt: HERO_ALT, width: 2560, height: 1592 },
   heroMobile: { src: heroPhoto.url, alt: HERO_ALT, width: 2560, height: 1592 },
-  rooftopWide: { src: "/lovable-uploads/comp-1.jpg", alt: "Guests gathering around rooftop tables beneath string lights", width: 960, height: 1080, objectPosition: "50% 30%" },
+  rooftopWide: { src: exteriorPuttery.url, alt: "Brick corner building with the Puttery sign on its top floor", width: 1541, height: 1020, objectPosition: "50% 45%" },
   sunset: { src: rooftopSeating.url, alt: "Chicago rooftop with teal chairs, high-top tables, cushioned lounge seating and overhead string lights", width: 1080, height: 810, objectPosition: "55% 55%" },
   cocktail: { src: "/lovable-uploads/6a6bcbe3-b86b-441d-a54c-3c7bd47ea431.png", alt: "Two hands toasting orange and pink cocktails in front of a bar lined with bottles", width: 1280, height: 1920, objectPosition: "50% 65%" },
   eventsCorporate: { src: rooftopSeating.url, alt: "Chicago rooftop with teal chairs, high-top tables, cushioned lounge seating and overhead string lights", width: 1080, height: 810, objectPosition: "55% 55%" },
