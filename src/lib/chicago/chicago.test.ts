@@ -1,8 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { CHICAGO_LIVE, CHICAGO_FAQS, CHICAGO_IMAGES, chicagoStructuredData } from "./config";
 import { chicagoTag, chicagoLaunchRow, trackChicago } from "./submissions";
+import { showLocations } from "./navigation";
 describe("Chicago launch rules", () => {
-  it("keeps Chicago hidden and noindex before launch", () => expect(CHICAGO_LIVE).toBe(false));
+  it("makes Chicago and Locations visible on the public homepage", () => { expect(CHICAGO_LIVE).toBe(true); expect(showLocations(CHICAGO_LIVE, "rorysrooftop.com")).toBe(true); });
   it("tags inquiry notes once with Chicago even if edited", () => { expect(chicagoTag("Birthday")).toBe("Location: Chicago\nBirthday"); expect(chicagoTag("Location: Chicago\nBirthday")).toBe("Location: Chicago\nBirthday"); });
   it("keeps Chicago launch signups identifiable without changing the schema", () => expect(chicagoLaunchRow(" person@example.com ")).toEqual({ Email: "person@example.com", Name: "Location: Chicago | Launch list" }));
   it("never emits New York conversion names or personal details", () => { (window as unknown as { dataLayer: unknown[] }).dataLayer = []; trackChicago("chicago_cta_click", { source: "hero", target: "event" }); expect((window as unknown as { dataLayer: unknown[] }).dataLayer).toEqual([{ event: "chicago_cta_click", location: "Chicago", source: "hero", target: "event" }]); });

@@ -1,4 +1,4 @@
-export const CHICAGO_LIVE = false;
+export const CHICAGO_LIVE = true;
 export const CHICAGO_URL = "https://rorysrooftop.com/chicago";
 export const CHICAGO_LOGO = "/lovable-uploads/6ec2b153-5a0d-4d69-aa6d-d931b2fb9079.png";
 // The hero is an AI recreation of the real rooftop photo. Swap it by pointing this import at another pointer file and updating width/height below.

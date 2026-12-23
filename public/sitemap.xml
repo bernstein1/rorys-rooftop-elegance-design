@@ -60,4 +60,16 @@
     <lastmod>2026-07-18</lastmod>
     <priority>0.30</priority>
   </url>
+  <url>
+    <loc>https://rorysrooftop.com/chicago</loc>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://rorysrooftop.com/chicago/menu</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://rorysrooftop.com/chicago/brunch</loc>
+    <priority>0.80</priority>
+  </url>
 </urlset>
